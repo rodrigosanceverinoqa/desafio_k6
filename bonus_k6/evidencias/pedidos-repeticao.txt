@@ -1,0 +1,63 @@
+﻿Data local: 2026-12-08T18:39:16.5029526-03:00
+k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+Comando: k6 run --no-color --quiet -e BASE_URL=http://127.0.0.1:3106 -e TAXA=45 -e DURACAO=30s -e VUS=15 bonus_k6/tests/pedidos.js
+Codigo de saida: 99
+
+
+
+  █ THRESHOLDS 
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    endpoint_duracao
+    ✓ 'avg<=400' avg=58.43ms
+
+    endpoint_erros_aplicacao
+    ✗ 'rate<=0.01' rate=15.09%
+
+    endpoint_falhas_transporte
+    ✓ 'count==0' count=0
+
+    endpoint_respostas_inesperadas
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1352   44.967757/s
+    checks_succeeded...: 84.91% 1148 out of 1352
+    checks_failed......: 15.08% 204 out of 1352
+
+    ✓ login: token recebido
+    ✗ GET /orders: HTTP 200 com lista de itens
+      ↳  84% — ✓ 1147 / ✗ 204
+
+    CUSTOM
+    endpoint_duracao.................: avg=58.43ms min=50.11ms med=58.38ms max=80.89ms p(90)=65.13ms p(95)=65.61ms
+    endpoint_erros_aplicacao.........: 15.09% 204 out of 1351
+    endpoint_falhas_transporte.......: 0      0/s
+    endpoint_respostas_5xx...........: 204    6.785076/s
+    endpoint_respostas_inesperadas...: 0      0/s
+    endpoint_respostas_validas.......: 1351   44.934497/s
+
+    HTTP
+    http_req_duration................: avg=58.39ms min=2.76ms  med=58.38ms max=80.89ms p(90)=65.13ms p(95)=65.61ms
+      { expected_response:true }.....: avg=58.42ms min=2.76ms  med=58.43ms max=80.89ms p(90)=65.16ms p(95)=65.63ms
+    http_req_failed..................: 15.08% 204 out of 1352
+    http_reqs........................: 1352   44.967757/s
+
+    EXECUTION
+    dropped_iterations...............: 0      0/s
+    iteration_duration...............: avg=58.56ms min=50.11ms med=58.46ms max=80.89ms p(90)=65.27ms p(95)=65.71ms
+    iterations.......................: 1351   44.934497/s
+    vus..............................: 3      min=2           max=3 
+    vus_max..........................: 15     min=15          max=15
+
+    NETWORK
+    data_received....................: 346 kB 12 kB/s
+    data_sent........................: 329 kB 11 kB/s
+
+
+
+time="2026-12-08T18:39:16-03:00" level=error msg="thresholds on metrics 'endpoint_erros_aplicacao' have been crossed"

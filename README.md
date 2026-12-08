@@ -79,7 +79,34 @@ k6 run desafio_k6/tests/modeloAberto.js
 
 O período de 1 segundo permite incluir gráficos na execução de 30 segundos. [Documentação do web dashboard do k6](https://grafana.com/docs/k6/latest/results-output/web-dashboard/)
 
+## Bônus — endpoints acima dos SLOs
+
+O [relatório do bônus em PDF](bonus_k6/relatorio-bonus-k6.pdf) reúne as requisições, os trechos dos scripts e os resultados do k6. Os limites do enunciado são **até 400 ms de duração média** e **até 1% de erros da aplicação**.
+
+Os testes usaram o modelo aberto, com uma requisição por iteração e uma rota por execução de 30 segundos. A carga de referência foi de 5 requisições por segundo para cada rota.
+
+| Requisição | Métrica e limite | Referência | Carga de investigação | Repetição |
+| --- | --- | --- | --- | --- |
+| [`GET /products?page=1&limit=10`](bonus_k6/tests/produtos.js) | Duração média de até 400 ms | [61,23 ms](bonus_k6/evidencias/produtos-referencia.txt) | [**784,25 ms** a 75 req/s](bonus_k6/evidencias/produtos-carga.txt) | [**785,83 ms**](bonus_k6/evidencias/produtos-repeticao.txt) |
+| [`GET /orders`](bonus_k6/tests/pedidos.js) | Até 1% de erros da aplicação | [0%](bonus_k6/evidencias/pedidos-referencia.txt) | [**15,33%** a 45 req/s (207 de 1.350)](bonus_k6/evidencias/pedidos-carga.txt) | [**15,09%** (204 de 1.351)](bonus_k6/evidencias/pedidos-repeticao.txt) |
+
+As taxas de carga na tabela foram configuradas no k6. Nas execuções de investigação, o k6 registrou cerca de 73,08 respostas/s para produtos e 44,94 respostas/s para pedidos. Em pedidos, o login em `setup()` fornece o token de autenticação e fica fora das métricas da rota. A [medição compartilhada](bonus_k6/helpers/medirResposta.js) calcula a taxa de erros dividindo as respostas HTTP 5xx pelo total de respostas HTTP 200 e 5xx do endpoint. Nas seis execuções, houve zero respostas inesperadas, falhas de transporte e iterações descartadas.
+
+### Como reproduzir o bônus
+
+Inicie a API conforme a seção [Como executar](#como-executar). Com a API na porta padrão 3000, rode os comandos abaixo, um por vez, a partir da raiz do repositório.
+
+```sh
+k6 run bonus_k6/tests/produtos.js
+k6 run bonus_k6/tests/pedidos.js
+k6 run -e TAXA=75 -e VUS=85 bonus_k6/tests/produtos.js
+k6 run -e TAXA=45 -e VUS=15 bonus_k6/tests/pedidos.js
+```
+
+Os dois primeiros comandos usam a carga de referência. Para repetir a medição sob carga, rode os dois últimos novamente. Nas execuções registradas, o código de saída `99` indica que o k6 detectou uma violação de `threshold`.
+
 ## Estrutura do projeto
 
 - `desafio_k6/` contém os cenários, as funções de requisição e os dados de teste da entrega.
 - `ecommerce_performance_lab_api/` contém a API alvo do desafio.
+- `bonus_k6/` contém os scripts, os relatórios das execuções e o PDF do bônus.

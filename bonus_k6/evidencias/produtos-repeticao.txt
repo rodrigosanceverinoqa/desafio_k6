@@ -1,0 +1,61 @@
+﻿Data local: 2026-12-08T18:38:46.2329056-03:00
+k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+Comando: k6 run --no-color --quiet -e BASE_URL=http://127.0.0.1:3106 -e TAXA=75 -e DURACAO=30s -e VUS=85 bonus_k6/tests/produtos.js
+Codigo de saida: 99
+
+
+
+  █ THRESHOLDS 
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    endpoint_duracao
+    ✗ 'avg<=400' avg=785.83ms
+
+    endpoint_erros_aplicacao
+    ✓ 'rate<=0.01' rate=0.00%
+
+    endpoint_falhas_transporte
+    ✓ 'count==0' count=0
+
+    endpoint_respostas_inesperadas
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2250    73.077458/s
+    checks_succeeded...: 100.00% 2250 out of 2250
+    checks_failed......: 0.00%   0 out of 2250
+
+    ✓ GET /products: HTTP 200 com lista de itens
+
+    CUSTOM
+    endpoint_duracao.................: avg=785.83ms min=199.73ms med=800.62ms max=833.39ms p(90)=804.41ms p(95)=810.13ms
+    endpoint_erros_aplicacao.........: 0.00%  0 out of 2250
+    endpoint_falhas_transporte.......: 0      0/s
+    endpoint_respostas_5xx...........: 0      0/s
+    endpoint_respostas_inesperadas...: 0      0/s
+    endpoint_respostas_validas.......: 2250   73.077458/s
+
+    HTTP
+    http_req_duration................: avg=785.83ms min=199.73ms med=800.62ms max=833.39ms p(90)=804.41ms p(95)=810.13ms
+      { expected_response:true }.....: avg=785.83ms min=199.73ms med=800.62ms max=833.39ms p(90)=804.41ms p(95)=810.13ms
+    http_req_failed..................: 0.00%  0 out of 2250
+    http_reqs........................: 2250   73.077458/s
+
+    EXECUTION
+    dropped_iterations...............: 0      0/s
+    iteration_duration...............: avg=786.11ms min=200.77ms med=800.79ms max=833.39ms p(90)=804.6ms  p(95)=810.43ms
+    iterations.......................: 2250   73.077458/s
+    vus..............................: 60     min=16        max=61
+    vus_max..........................: 85     min=85        max=85
+
+    NETWORK
+    data_received....................: 4.6 MB 148 kB/s
+    data_sent........................: 212 kB 6.9 kB/s
+
+
+
+time="2026-12-08T18:38:46-03:00" level=error msg="thresholds on metrics 'endpoint_duracao' have been crossed"
